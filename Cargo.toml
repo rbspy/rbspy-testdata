@@ -5,7 +5,6 @@ authors = ["Kamal Marhubi <kamal@marhubi.com>", "Adam Jensen <adam@acj.sh>"]
 description = "Test data for rbspy"
 license = "MIT"
 repository = "https://github.com/rbspy/rbspy-testdata"
-homepage = "https://github.com/rbspy/rbspy-testdata"
 readme = "README.md"
 edition = "2021"
 
