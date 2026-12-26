@@ -85,6 +85,14 @@ pub fn coredump_4_0_0() -> CoreDump {
     load_coredump!("ruby-coredump-4.0.0.gz").unwrap()
 }
 
+pub fn coredump_4_1_0() -> CoreDump {
+    load_coredump!("ruby-coredump-4.1.0.gz").unwrap()
+}
+
+pub fn coredump_complex_4_1_0() -> CoreDump {
+    load_coredump!("ruby-coredump-complex-4.1.0.gz").unwrap()
+}
+
 /// Allows testing offline with a core dump of a Ruby process.
 pub struct CoreDump {
     raw_memory: Vec<u8>,
@@ -228,12 +236,12 @@ mod tests {
         );
 
         let coredump = load_coredump!("ruby-coredump-complex-3.4.5.gz").unwrap();
-        assert_eq!(coredump.elf_section_headers.len(), 152);
+        assert_eq!(coredump.elf_section_headers.len(), 151);
         let buf = &mut [0u8; 16];
-        coredump.read(0x7f271feb5390, buf).expect("read failed");
+        coredump.read(0x7fbd67ab5390, buf).expect("read failed");
         assert_eq!(
             buf,
-            &[16, 19, 104, 91, 119, 85, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            &[16, 19, 140, 178, 119, 85, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
         );
 
         let coredump = load_coredump!("ruby-coredump-4.0.0.gz").unwrap();
@@ -243,6 +251,24 @@ mod tests {
         assert_eq!(
             buf,
             &[16, 147, 75, 251, 241, 85, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        );
+
+        let coredump = load_coredump!("ruby-coredump-4.1.0.gz").unwrap();
+        assert_eq!(coredump.elf_section_headers.len(), 87);
+        let buf = &mut [0u8; 16];
+        coredump.read(0x7fe94d33ae38, buf).expect("read failed");
+        assert_eq!(
+            buf,
+            &[32, 183, 51, 77, 233, 127, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        );
+
+        let coredump = load_coredump!("ruby-coredump-complex-4.1.0.gz").unwrap();
+        assert_eq!(coredump.elf_section_headers.len(), 144);
+        let buf = &mut [0u8; 16];
+        coredump.read(0x7fca4813ae38, buf).expect("read failed");
+        assert_eq!(
+            buf,
+            &[32, 183, 19, 72, 202, 127, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
         );
     }
 }
